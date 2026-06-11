@@ -1,0 +1,195 @@
+
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <h2 class="text-center">STUDENT FORM</h2>
+                <div class="card-body">
+                    <form #stdForm="ngForm" (ngSubmit)="Onsubform(stdForm)">
+                      <div class="form-group">
+                        <label for="fullname"><b>Fullname</b></label>
+                        <input type="text"
+                        required
+                        ngModel
+                        #fullname="ngModel"
+                        class="form-control"
+                        name="fullname"
+                        minlength="15"
+                        >
+                        <strong class="text-danger"
+                        *ngIf="fullname.invalid && fullname.touched"
+                        >
+                        <span *ngIf="fullname.errors?.['required']"></span>
+                            Name is Required field.
+                        </strong>
+
+                        <strong class="text-danger"
+                        *ngIf="fullname.dirty && fullname.hasError('minlength')"
+                        >
+                         Minlength is requerd field must be 15 words
+                        </strong>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="email"><b>Email</b></label>
+                        <input type="email"
+                        required
+                        ngModel
+                        #email="ngModel"
+                        class="form-control"
+                        name="email"
+                        minlength="20"
+                            pattern="^[a-zA-Z0-9]+([._%+-]?[a-zA-Z0-9]+)*@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$"
+                        >
+                        <strong class="text-danger"
+                        *ngIf="email.invalid && email.touched"
+                        >
+                        <span *ngIf="email.errors?.['required']">
+                            Email is required feild.
+                            </span>
+                        </strong>
+
+                        <strong class="text-danger"
+                        *ngIf="email.dirty && email.hasError('minlength')"
+                        >
+                        minlength is required field. must be 20 words
+                        </strong>
+                        <strong class="text-danger"
+                        *ngIf="email.dirty && email.hasError('pattern')"
+                        >
+                            Pattern is required feild.EX:-ganeshb2004@gmail.com
+                        </strong>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="mobile"><b> Mobile Number</b></label>
+                        <input 
+                        type=""
+                        required
+                        ngModel
+                        #mobile="ngModel"
+                        name="mobile"
+                        class="form-control"
+                        minlength="10"
+
+                        >
+                        <strong class="text-danger"
+                        *ngIf="mobile.invalid && mobile.touched"
+                        >
+                        <span *ngIf="mobile.errors?.['required']"></span>
+                            Mobile Number is Required field.
+                        </strong>
+                        <strong class="text-danger"
+                        *ngIf="mobile.dirty && mobile.hasError('minlength')"
+                        >
+                            minlength is required  maximum 10 digit
+                        </strong>
+                      </div>
+
+                      <div class="form-group mr-4">
+                        <label for="gender "><b>Gender:</b>
+                        <input type="radio"
+                        required
+                        ngModel
+                        value="male"
+                          #gender="ngModel"
+                        name="gender"
+                        >Male
+
+                        <input type="radio"
+                        required
+                        ngModel
+                        name="gender"
+                          #gender="ngModel"
+                        value="female"
+                        >Female
+
+                        <input type="radio"
+                        required
+                        ngModel
+                        #gender="ngModel"
+                        name="gender"
+                        value="other"
+                        >Other
+                        
+                        </label>
+                        <strong class="text-danger"
+                        *ngIf="gender.invalid && gender.touched"
+                        >
+                        <span *ngIf="gender.errors?.['required']">
+                        gender is Required Feild plz any select one 
+                        </span>
+                        </strong>
+
+                      </div>
+
+                      <div class="form-group">
+                        <label for="course"><b>Course</b></label>
+                        <select 
+                        name="course"
+                        required
+                        ngModel
+                        #course="ngModel"
+                        class="form-control"
+                        >
+                        <option value="">Select your Skills</option>
+                        <option>Angular</option>
+                        <option>javascript</option>
+                        <option>typeScript</option>
+                        <option>Node.js</option>
+                        <option>html</option>
+                        <option>css</option>
+                        </select>
+                        <strong class="text-danger" 
+                        *ngIf="course.invalid && course.touched"
+                        >
+                        <span *ngIf="course.errors?.['required']">
+                            Course is Required field..
+                        </span>
+
+                        </strong>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="address"><b>Address</b></label>
+                        <textarea 
+                        name="address"
+                        ngModel
+                        #address="ngModel"
+                        required
+                        rows="4"
+                        placeholder="Enter your Address"
+                        minlength="30"
+                        class="form-control"
+                        >
+                        
+                        </textarea>
+                         <strong class="text-danger" 
+                        *ngIf="address.invalid && address.touched"
+                        >
+                        <span *ngIf="address.errors?.['required']">
+                            Address is required field..
+                        </span>
+                        </strong>
+
+                        <strong class="text-danger"
+                        *ngIf="address.dirty && address.hasError('minlength')"
+                        >
+                            minlength is invalid must be 30 words
+                        </strong>
+                      </div>
+
+                      <div class="form-group">
+                            <input type="checkbox">Accept Terem& Condition
+                      </div>
+
+                    </form>
+                    <button 
+                    type="submit"
+                    [disabled]="stdForm.invalid"
+                     class="btn btn-outline-primary btn-sm btn-block">Student Submit Form </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
